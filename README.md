@@ -2,6 +2,9 @@
 
 A professional product discovery and comparison app built with React, Express, and optional MongoDB. The interface uses ordinary shopping language—no AI badges or AI-branded UI.
 
+## Author
+Palak Pathak - Course: B. Tech CSE( DS-AI )
+
 ## What works
 - Search product listings from eBay Browse API when credentials are configured.
 - Search food and grocery product data from Open Food Facts.
