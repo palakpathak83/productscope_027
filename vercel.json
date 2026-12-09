@@ -1,15 +1,29 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm install && npm run install:all",
-  "buildCommand": "npm run build",
-  "outputDirectory": "client/dist",
+  "framework": "services",
+  "services": {
+    "client": {
+      "root": "client",
+      "framework": "vite"
+    },
+    "server": {
+      "root": "server",
+      "framework": "express",
+      "entrypoint": "src/index.js"
+    }
+  },
   "rewrites": [
-    { "source": "/api/health", "destination": "/api/index?route=health" },
-    { "source": "/api/search", "destination": "/api/index?route=search" },
-    { "source": "/api/category/:category", "destination": "/api/index?route=category/:category" },
-    { "source": "/api/product/:source/:id", "destination": "/api/index?route=product/:source/:id" },
-    { "source": "/api/recommend", "destination": "/api/index?route=recommend" },
-    { "source": "/api/compare", "destination": "/api/index?route=compare" },
-    { "source": "/api/reviews/summary", "destination": "/api/index?route=reviews/summary" }
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "client"
+      }
+    }
   ]
 }

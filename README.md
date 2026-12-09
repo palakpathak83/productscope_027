@@ -74,10 +74,10 @@ npm test --prefix server
 The tests cover normalization and recommendation scoring. For live API tests, configure eBay credentials and test queries from your region.
 
 ## Deployment
-### Deploy the complete app to Vercel
-1. Import the repository into Vercel and keep the project root set to the repository root (do not set it to `client`).
-2. Vercel uses `vercel.json` to build the React client and route `/api/*` requests to the serverless Express API in the same deployment.
-3. No `VITE_API_BASE` setting is needed for a single-domain deployment. Remove any existing `VITE_API_BASE` value that points to localhost. Add optional server environment variables (such as eBay or Groq credentials) in Vercel Project Settings, then redeploy.
+### Deploy as Vercel multi-service project
+1. Import the repository into Vercel and keep the project root set to the repository root.
+2. The root `vercel.json` defines separate Vite client and Express server services. Requests under `/api/*` are routed to Express; other paths are routed to the client.
+3. No `VITE_API_BASE` setting is needed because both services share the Vercel project URL. Remove any existing `VITE_API_BASE` value that points to localhost. Add optional server environment variables (such as eBay or Groq credentials) in Vercel Project Settings, then redeploy.
 
 ### Deploy the backend separately
 If you host the API on Render, Railway, or another Node-compatible service, set the Vercel build environment variable `VITE_API_BASE` to that backend's origin (for example `https://your-api.example.com`, without a trailing slash), then redeploy the frontend. Set the backend environment variables from `server/.env.example`; do not upload `.env` to source control. Configure `CLIENT_ORIGIN` to your deployed frontend origin.
