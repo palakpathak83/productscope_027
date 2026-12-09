@@ -40,7 +40,7 @@ No single public API provides every product, every retailer's live price, and al
    ```bash
    npm run dev
    ```
-7. Open the Vite URL printed in the terminal (usually http://localhost:5173).
+7. Open the Vite URL printed in the terminal (usually https://productscope027-3tmm.vercel.app/).
 
 ## Environment variables
 `server/.env`:
