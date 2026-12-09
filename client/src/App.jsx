@@ -7,7 +7,12 @@ import {
 
 import "./styles.css";
 
-const API = import.meta.env.VITE_API_BASE || "http://localhost:5000";
+const configuredApiBase = import.meta.env.VITE_API_BASE || "";
+const pointsToLocalhost = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(configuredApiBase);
+const API = import.meta.env.PROD && pointsToLocalhost
+  ? ""
+  : configuredApiBase.replace(/\/$/, "");
+const API_LOCATION = API || "the current deployment's /api endpoint";
 
 const categories = [
   { name: "All products", slug: "all-products", count: 30 },
@@ -344,7 +349,7 @@ export default function App() {
       setProducts([]);
       setSources([]);
       setNotices([]);
-      setError(`${e.message}. Make sure the backend is running at ${API}.`);
+      setError(`${e.message}. Make sure the backend is reachable at ${API_LOCATION}.`);
     } finally {
       setLoading(false);
     }
@@ -381,7 +386,7 @@ export default function App() {
       setProducts([]);
       setSources([]);
       setNotices([]);
-      setError(`${e.message}. Make sure the backend is running at ${API}.`);
+      setError(`${e.message}. Make sure the backend is reachable at ${API_LOCATION}.`);
     } finally {
       setLoading(false);
     }
